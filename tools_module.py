@@ -3,7 +3,7 @@ from langchain_core.tools import tool
 def create_retriever_tool(retriever):
     @tool
     def retriever_tool(query: str) -> str:
-        """Search and return information from legal tax documents."""
+        """Search and return information from company rules, regulations, and policy documents."""
         docs = retriever.invoke(query)
         if not docs:
             return "No relevant information found."

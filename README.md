@@ -1,10 +1,10 @@
-# Agentic RAG System
+# Agentic System for Policy and Regulation Queries
 
-An intelligent Retrieval-Augmented Generation (RAG) system built with LangChain and LangGraph for querying legal documents using AI agents.
+An intelligent Retrieval-Augmented Generation (RAG) system built with LangChain and LangGraph for querying company rules, regulations, and policies using AI agents.
 
 ## Overview
 
-This project implements an agentic RAG system that uses a conversational AI agent to answer questions about legal documents (specifically the Income Tax Act 2023). The system leverages vector embeddings for efficient document retrieval and an LLM (via Groq) for generating contextual answers.
+This project implements an agentic RAG system that uses a conversational AI agent to answer questions about company documentation, including rules, regulations, policies, and procedures. The system leverages vector embeddings for efficient document retrieval and an LLM (via Groq) for generating contextual answers.
 
 ## Features
 
@@ -20,20 +20,19 @@ This project implements an agentic RAG system that uses a conversational AI agen
 
 ```
 Agentic_Rag/
-├── app.py                 # Streamlit web interface
-├── main.py                # CLI entry point
-├── config.py              # Configuration and environment variables
-├── llm_module.py          # LLM initialization (Groq)
-├── embeddings_module.py   # Embedding model setup
-├── loader_module.py       # Document loading and splitting
-├── vectorstore_module.py  # ChromaDB vector store setup
-├── tools_module.py        # Retriever tool creation
-├── agent_module.py        # LangGraph agent logic
-├── requirements.txt       # Python dependencies
-├── .env                   # Environment variables (create this)
-├── dataset/               # Source documents
-│   └── income-tax-act-2023-english (1) (1).md
-└── chroma_store/          # Vector database persistence
+├── app.py
+├── main.py
+├── config.py
+├── llm_module.py
+├── embeddings_module.py
+├── loader_module.py
+├── vectorstore_module.py
+├── tools_module.py
+├── agent_module.py
+├── requirements.txt
+├── .env
+├── dataset/
+└── chroma_store/
 ```
 
 ## Prerequisites
@@ -63,9 +62,9 @@ pip install -r requirements.txt
 4. Create a `.env` file in the root directory:
 ```env
 GROQ_API_KEY=your_groq_api_key_here
-RAG_SOURCE_PATH=/path/to/your/document.md
+RAG_SOURCE_PATH=/home/junaid/Agentic_Rag/dataset
 CHROMA_PERSIST_DIR=./chroma_store
-CHROMA_COLLECTION=legal_text
+CHROMA_COLLECTION=company_docs
 ```
 
 ## Usage
@@ -78,10 +77,10 @@ streamlit run app.py
 ```
 
 The application will open in your browser at `http://localhost:8501`. Features include:
-- 💬 Interactive chat interface
-- 📝 Persistent chat history
-- ⚙️ Configuration status display
-- 🎨 Modern, responsive UI
+- Interactive chat interface
+- Persistent chat history
+- Configuration status display
+- Modern, responsive UI
 
 ### Command Line Interface
 
@@ -94,7 +93,7 @@ The system will start an interactive session where you can ask questions:
 ```
 === RAG AGENT ===
 
-What is your question: What are the tax rates for individuals?
+What is your question: What are the company's leave policies?
 
 === ANSWER ===
 [Agent's response based on retrieved documents]
@@ -104,7 +103,7 @@ To exit, type `exit` or `quit`.
 
 ## How It Works
 
-1. **Document Loading**: Documents are loaded from the specified source path and split into manageable chunks
+1. **Document Loading**: Company documents are loaded from the specified source path and split into manageable chunks
 2. **Embedding**: Text chunks are converted to vector embeddings using HuggingFace models
 3. **Vector Store**: Embeddings are stored in ChromaDB for efficient similarity search
 4. **Agent Loop**: 
@@ -129,16 +128,16 @@ Handles document loading and splitting into chunks for processing.
 Manages ChromaDB for storing and retrieving document embeddings.
 
 ### Tools Module
-Creates the retriever tool that the agent can use to search documents.
+Creates the retriever tool that the agent can use to search company documents.
 
 ### Agent Module
 Implements the LangGraph state machine for agent decision-making and tool execution.
 
 ## Configuration
 
-Key configuration options in `config.py`:
-- `GROQ_API_KEY`: Your Groq API key
-- `SOURCE_PATH`: Path to source documents
-- `CHROMA_DIR`: Directory for ChromaDB persistence
-- `CHROMA_COLLECTION`: Collection name in ChromaDB
+Key configuration options in config.py:
+- GROQ_API_KEY: Your Groq API key
+- SOURCE_PATH: Path to company documents directory
+- CHROMA_DIR: Directory for ChromaDB persistence
+- CHROMA_COLLECTION: Collection name in ChromaDB
 

@@ -11,8 +11,8 @@ import os
 
 # Page configuration
 st.set_page_config(
-    page_title="RAG Agent - Income Tax Assistant",
-    page_icon="📚",
+    page_title="Agentic System for Policy and Regulation Queries",
+    page_icon="📋",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -36,7 +36,7 @@ st.markdown("""
 @st.cache_resource
 def initialize_agent():
     """Initialize the RAG agent with caching"""
-    with st.spinner("🔄 Initializing RAG Agent..."):
+    with st.spinner("Initializing RAG Agent..."):
         try:
             llm_instance = init_llm(GROQ_API_KEY)
             embeddings = init_embeddings()
@@ -52,14 +52,13 @@ def initialize_agent():
             return None, False, str(e)
 
 def main():
-    # Header
-    st.title("📚 Agentic RAG System")
-    st.markdown("### Income Tax Act 2023 - AI Assistant")
+    st.title("Agentic System for Policy and Regulation Queries")
+    st.markdown("### Ask questions about company rules, regulations, and policies")
     st.markdown("---")
 
     # Sidebar
     with st.sidebar:
-        st.header("ℹ️ About")
+        st.header("About")
         st.markdown("""
         This intelligent assistant uses:
         - **LangChain** & **LangGraph** for agent orchestration
@@ -69,30 +68,30 @@ def main():
         """)
         
         st.markdown("---")
-        st.header("⚙️ Settings")
+        st.header("Settings")
         
         # Display configuration info
         if os.path.exists(SOURCE_PATH):
-            st.success("✅ Document loaded")
+            st.success("Document loaded")
         else:
-            st.error("❌ Document not found")
+            st.error("Document not found")
         
         if GROQ_API_KEY:
-            st.success("✅ API Key configured")
+            st.success("API Key configured")
         else:
-            st.error("❌ API Key missing")
+            st.error("API Key missing")
         
         st.markdown("---")
-        st.header("💡 Tips")
+        st.header("Tips")
         st.markdown("""
-        - Ask specific questions about tax laws
-        - Request explanations of sections
-        - Compare different tax provisions
-        - Get examples and clarifications
+        - Ask specific questions about company policies
+        - Request explanations of rules and regulations
+        - Compare different policy provisions
+        - Get clarifications on procedures
         """)
         
         # Clear chat button
-        if st.button("🗑️ Clear Chat History", use_container_width=True):
+        if st.button("Clear Chat History", use_container_width=True):
             st.session_state.messages = []
             st.rerun()
 
@@ -107,12 +106,12 @@ def main():
             st.session_state.agent_ready = True
         else:
             st.session_state.agent_ready = False
-            st.error(f"❌ Failed to initialize agent: {error}")
+            st.error(f"Failed to initialize agent: {error}")
             st.stop()
 
     # Check if agent is ready
     if not st.session_state.agent_ready:
-        st.error("⚠️ Agent not initialized. Please check your configuration.")
+        st.error("Agent not initialized. Please check your configuration.")
         st.stop()
 
     # Display chat messages
@@ -121,7 +120,7 @@ def main():
             st.markdown(message["content"])
 
     # Chat input
-    if prompt := st.chat_input("Ask a question about the Income Tax Act..."):
+    if prompt := st.chat_input("Ask a question about company policies and regulations..."):
         # Add user message to chat
         st.session_state.messages.append({"role": "user", "content": prompt})
         with st.chat_message("user"):
@@ -129,7 +128,7 @@ def main():
 
         # Generate response
         with st.chat_message("assistant"):
-            with st.spinner("🤔 Thinking..."):
+            with st.spinner("Thinking..."):
                 try:
                     # Invoke the agent
                     messages = [HumanMessage(content=prompt)]
@@ -145,7 +144,7 @@ def main():
                     st.session_state.messages.append({"role": "assistant", "content": response})
                     
                 except Exception as e:
-                    error_msg = f"❌ An error occurred: {str(e)}"
+                    error_msg = f"An error occurred: {str(e)}"
                     st.error(error_msg)
                     st.session_state.messages.append({"role": "assistant", "content": error_msg})
 
